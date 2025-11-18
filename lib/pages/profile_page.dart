@@ -14,7 +14,7 @@ class ProfilePage extends StatelessWidget {
       textCancel: "No",
       textConfirm: "Yes",
       confirmTextColor: Colors.white,
-      buttonColor: Colors.pinkAccent,
+      buttonColor: Colors.red,
       radius: 12,
       onConfirm: () {
         Get.back();
@@ -27,14 +27,14 @@ class ProfilePage extends StatelessWidget {
     return Card(
       elevation: 0,
       margin: const EdgeInsets.symmetric(vertical: 6),
-      color: const Color.fromARGB(135, 216, 226, 255),
+      color: Colors.blueGrey[50],
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Row(
           children: [
             SizedBox(
-              height: 40, 
+              height: 40,
               child: Center(child: Icon(icon, size: 28, color: Colors.black54)),
             ),
             const SizedBox(width: 12),
@@ -67,16 +67,23 @@ class ProfilePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text(""), centerTitle: true),
+      backgroundColor: Colors.white,
+
+      appBar: AppBar(
+        title: const Text(""),
+        centerTitle: true,
+        backgroundColor: Colors.white,
+      ),
 
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           const SizedBox(height: 10),
 
-          const Center(
+          Center(
             child: CircleAvatar(
               radius: 80,
+              backgroundColor: Colors.blueGrey.shade50,
               child: Icon(Icons.person_rounded, size: 100),
             ),
           ),
@@ -93,7 +100,7 @@ class ProfilePage extends StatelessWidget {
             width: double.infinity,
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.pinkAccent,
+                backgroundColor: Colors.red,
                 padding: const EdgeInsets.symmetric(vertical: 14),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),

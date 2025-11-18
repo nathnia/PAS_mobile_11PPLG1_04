@@ -1,6 +1,6 @@
 import 'package:get/route_manager.dart';
 import 'package:pas_mobile_11pplg1_04/bindings/auth_binding.dart';
-import 'package:pas_mobile_11pplg1_04/bindings/mianmenu_binding.dart';
+import 'package:pas_mobile_11pplg1_04/bindings/mainmenu_binding.dart';
 import 'package:pas_mobile_11pplg1_04/bindings/register_binding.dart';
 import 'package:pas_mobile_11pplg1_04/bindings/splash_binding.dart';
 import 'package:pas_mobile_11pplg1_04/pages/login_page.dart';

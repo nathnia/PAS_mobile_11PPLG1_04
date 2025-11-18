@@ -17,30 +17,29 @@ class BookmarkDb {
     final dbPath = await getDatabasesPath();
     final path = join(dbPath, filePath);
 
-    return await openDatabase(
-      path,
-      version: 1,
-      onCreate: _createDB,
-    );
+    return await openDatabase(path, version: 1, onCreate: _createDB);
   }
 
   Future _createDB(Database db, int version) async {
     await db.execute('''
       CREATE TABLE bookmarks (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        title TEXT,
+        id INTEGER PRIMARY KEY
       )
     ''');
   }
 
   Future<int> addBookmark(Map<String, dynamic> data) async {
     final db = await instance.database;
-    return await db.insert('bookmarks', data);
+    return await db.insert(
+      'bookmarks',
+      data,
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
   }
 
-  Future<int> removeBookmark(String bookKey) async {
+  Future<int> removeBookmark(int id) async {
     final db = await instance.database;
-    return await db.delete('bookmarks', where: 'bookKey = ?', whereArgs: [bookKey]);
+    return await db.delete('bookmarks', where: 'id = ?', whereArgs: [id]);
   }
 
   Future<List<Map<String, dynamic>>> getBookmarks() async {

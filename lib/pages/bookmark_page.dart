@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pas_mobile_11pplg1_04/controllers/store_controller.dart';
+import 'package:pas_mobile_11pplg1_04/pages/detail_page.dart';
 
 class BookmarkPage extends StatelessWidget {
   final StoreController controller = Get.find<StoreController>();
@@ -10,119 +11,165 @@ class BookmarkPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
         title: const Text(
           "Bookmarks",
-          style: TextStyle(fontWeight: FontWeight.w500),
+          style: TextStyle(fontWeight: FontWeight.w600),
         ),
+        centerTitle: true,
+        elevation: 0,
+        backgroundColor: Colors.white,
       ),
 
       body: Obx(() {
-        final favorites = controller.stores
+        final bookmarks = controller.stores
             .where((b) => b.isBookmarked)
             .toList();
 
-        if (favorites.isEmpty) {
-          return const Center(
-            child: Text(
-              "No bookmark.",
-              style: TextStyle(fontSize: 16, color: Colors.black54),
+        if (bookmarks.isEmpty) {
+          return Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.bookmark_border_rounded,
+                  size: 80,
+                  color: Colors.grey.shade300,
+                ),
+                const SizedBox(height: 16),
+                const Text(
+                  "No items bookmarked yet.",
+                  style: TextStyle(
+                    fontSize: 18,
+                    color: Colors.grey,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  "Find products you like in the store.",
+                  style: TextStyle(fontSize: 15, color: Colors.grey.shade500),
+                ),
+              ],
             ),
           );
         }
 
         return ListView.builder(
-          padding: const EdgeInsets.all(12),
-          itemCount: controller.stores.length,
+          padding: const EdgeInsets.all(16),
+          itemCount: bookmarks.length,
           itemBuilder: (context, index) {
-            final store = controller.stores[index];
-            final coverUrl = store.image;
+            final store = bookmarks[index];
+
+            final originalIndex = controller.stores.indexWhere(
+              (b) => b.id == store.id,
+            );
 
             return Card(
+              color: Colors.blueGrey[50],
               elevation: 0,
-              margin: const EdgeInsets.symmetric(vertical: 6),
-              color: const Color.fromARGB(135, 216, 226, 255),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Stack(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(10),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(6),
-                          child: SizedBox(
-                            width: 70,
-                            height: 100,
-                            child: Image.network(coverUrl, fit: BoxFit.cover),
+              child: InkWell(
+                onTap: () {
+                  Get.to(() => StoreDetailPage(store: store));
+                },
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(10),
+                        child: Container(
+                          color: Colors.grey.shade100,
+                          width: 80,
+                          height: 80,
+                          child: Image.network(
+                            store.image,
+                            fit: BoxFit.contain,
+                            loadingBuilder: (context, child, loadingProgress) {
+                              if (loadingProgress == null) return child;
+                              return Center(
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: Color.fromRGBO(68, 94, 145, 1),
+                                ),
+                              );
+                            },
                           ),
                         ),
-                        const SizedBox(width: 12),
-
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                store.title,
-                                style: const TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-
-                              Padding(
-                                padding: const EdgeInsets.only(top: 2),
-                                child: Text(
-                                  "${store.price}",
-                                  style: const TextStyle(
-                                    fontSize: 13,
-                                    color: Colors.black54,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-
-                              Padding(
-                                padding: const EdgeInsets.only(top: 2),
-                                child: Text(
-                                  "${store.rating.rate}",
-                                  style: const TextStyle(
-                                    fontSize: 13,
-                                    color: Colors.black54,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Positioned(
-                    top: 4,
-                    right: 4,
-                    child: IconButton(
-                      icon: const Icon(
-                        Icons.bookmark,
-                        color: Colors.pinkAccent,
                       ),
-                      onPressed: () {
-                        controller.toggleBookmark(
-                          controller.stores.indexWhere(
-                            (b) => b.title == store.title,
+
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              store.title,
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700,
+                                color: Colors.black87,
+                              ),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+
+                            const SizedBox(height: 8),
+
+                            Text(
+                              "\$${store.price}",
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700,
+                                color: Color.fromRGBO(68, 94, 145, 1),
+                              ),
+                            ),
+
+                            const SizedBox(height: 4),
+
+                            Row(
+                              children: [
+                                const Icon(
+                                  Icons.star_rounded,
+                                  color: Colors.amber,
+                                  size: 18,
+                                ),
+                                const SizedBox(width: 4),
+                                Text(
+                                  store.rating.rate.toString(),
+                                  style: const TextStyle(
+                                    fontSize: 14,
+                                    color: Colors.black54,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+
+                      // REMOVE BUTTON (Unbookmark)
+                      GestureDetector(
+                        onTap: () {
+                          if (originalIndex != -1) {
+                            controller.toggleBookmark(originalIndex);
+                          }
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.all(8),
+
+                          child: Icon(
+                            Icons.bookmark_remove_rounded,
+                            color: Colors.blueAccent,
+                            size: 24,
                           ),
-                        );
-                      },
-                    ),
+                        ),
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
             );
           },

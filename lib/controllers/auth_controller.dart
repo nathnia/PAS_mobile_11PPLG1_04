@@ -34,32 +34,20 @@ class AuthController extends GetxController {
         final loginResponse = LoginModel.fromJson(data);
 
         if (loginResponse.status == true) {
-          Get.snackbar(
-            "Success",
-            loginResponse.message,
-          );
+          Get.snackbar("Success", loginResponse.message);
 
           final prefs = await SharedPreferences.getInstance();
           prefs.setString("token", loginResponse.token);
 
           Get.offAllNamed(AppRoutes.mainMenu);
         } else {
-          Get.snackbar(
-            "Failed",
-            loginResponse.message,
-          );
+          Get.snackbar("Failed", loginResponse.message);
         }
       } else {
-        Get.snackbar(
-          "Error",
-          "Server error: ${response.statusCode}",
-        );
+        Get.snackbar("Error", "Server error: ${response.statusCode}");
       }
     } catch (e) {
-      Get.snackbar(
-        "Exception",
-        "$e",
-      );
+      Get.snackbar("Exception", "$e");
     }
 
     isLoading.value = false;
@@ -76,5 +64,6 @@ class AuthController extends GetxController {
     final prefs = await SharedPreferences.getInstance();
     await prefs.clear();
     Get.offAllNamed(AppRoutes.splashscreen);
+    Get.snackbar("Success", "Youre Loged out");
   }
 }

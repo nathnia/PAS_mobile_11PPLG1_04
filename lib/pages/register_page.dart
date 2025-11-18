@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pas_mobile_11pplg1_04/controllers/register_controller.dart';
+import 'package:pas_mobile_11pplg1_04/routes/routes.dart';
 import 'package:pas_mobile_11pplg1_04/widgets/widget_button.dart';
 import 'package:pas_mobile_11pplg1_04/widgets/widget_textfield.dart';
 
@@ -9,11 +10,10 @@ class RegisterPage extends StatelessWidget {
 
   final RegisterController controller = Get.find<RegisterController>();
 
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color.fromARGB(255, 216, 226, 255),
+      backgroundColor: Colors.blueGrey[100],
       body: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
@@ -22,7 +22,8 @@ class RegisterPage extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.all(28),
               decoration: BoxDecoration(
-                color: Theme.of(context).cardColor,
+                color:  Colors.white,
+
                 borderRadius: BorderRadius.circular(18),
                 boxShadow: [
                   BoxShadow(
@@ -81,7 +82,7 @@ class RegisterPage extends StatelessWidget {
                   CustomTextField(
                     labelText: "Full Name",
                     textEditingController: controller.fullnameController,
-                    prefixIcon: Icons.list,
+                    prefixIcon: Icons.badge,
                   ),
 
                   const SizedBox(height: 20),
@@ -104,7 +105,7 @@ class RegisterPage extends StatelessWidget {
                                 width: 22,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 5,
-                                  color: Colors.pinkAccent,
+                                  color: Color.fromRGBO(68, 94, 145, 1),
                                 ),
                               ),
                             )
@@ -116,6 +117,31 @@ class RegisterPage extends StatelessWidget {
                   ),
 
                   const SizedBox(height: 16),
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Text(
+                        "Already have an account? ",
+                        style: TextStyle(fontSize: 14),
+                      ),
+                      GestureDetector(
+                        onTap: () {
+                          Get.toNamed(AppRoutes.login);
+                        },
+                        child: Text(
+                          "Login",
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                            color: Theme.of(context).colorScheme.primary,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 8),
                 ],
               ),
             ),

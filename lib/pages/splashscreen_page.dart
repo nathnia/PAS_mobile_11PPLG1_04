@@ -10,7 +10,6 @@ class SplashscreenPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color.fromARGB(255, 216, 226, 255),
 
       body: Center(
         child: Column(
@@ -19,25 +18,14 @@ class SplashscreenPage extends StatelessWidget {
             Container(
               width: 120,
               height: 120,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(100),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withAlpha(1),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
               child: const Icon(
                 Icons.shopping_cart,
-                size: 70,
+                size: 120,
                 color: Color.fromRGBO(68, 94, 145, 1),
               ),
             ),
 
-            const SizedBox(height: 24),
+            const SizedBox(height: 20),
 
             const Text(
               "Store App",

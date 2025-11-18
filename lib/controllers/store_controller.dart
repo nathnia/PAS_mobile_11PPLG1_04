@@ -18,23 +18,28 @@ class StoreController extends GetxController {
 
   Future<void> fetchStore() async {
     const url = "https://fakestoreapi.com/products";
+
     try {
       isLoading.value = true;
+
       final response = await http.get(Uri.parse(url));
 
       if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
-        final List standingData = data;
+        final List data = jsonDecode(response.body);
+
         stores.assignAll(
-          standingData.map((e) => StoreModel.fromJson(e)).toList(),
+          data.map((e) => StoreModel.fromJson(e)).toList(),
         );
+
+        await loadBookmarks();
       } else {
-        Get.snackbar("failed", "failed loading data");
+        Get.snackbar("Failed", "Failed loading data");
       }
     } catch (e) {
-      Get.snackbar("error", e.toString());
+      Get.snackbar("Error", e.toString());
+    } finally {
+      isLoading.value = false;
     }
-    isLoading.value = false;
   }
 
   void toggleBookmark(int index) async {
@@ -42,11 +47,9 @@ class StoreController extends GetxController {
     store.isBookmarked = !store.isBookmarked;
 
     if (store.isBookmarked) {
-      await BookmarkDb.instance.addBookmark({
-        'title': store.title,
-      });
+      await BookmarkDb.instance.addBookmark({'id': store.id});
     } else {
-      await BookmarkDb.instance.removeBookmark(store.title);
+      await BookmarkDb.instance.removeBookmark(store.id);
     }
 
     stores.refresh();
@@ -54,12 +57,18 @@ class StoreController extends GetxController {
 
   Future<void> loadBookmarks() async {
     final data = await BookmarkDb.instance.getBookmarks();
+
+    for (var item in stores) {
+      item.isBookmarked = false;
+    }
+
     for (var fav in data) {
-      final idx = stores.indexWhere((b) => b.title == fav['title']);
+      final idx = stores.indexWhere((b) => b.id == fav['id']);
       if (idx != -1) {
         stores[idx].isBookmarked = true;
       }
     }
+
     stores.refresh();
   }
 }

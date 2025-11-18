@@ -11,7 +11,7 @@ class LoginPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color.fromARGB(255, 216, 226, 255),
+      backgroundColor: Colors.blueGrey[100],
       body: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
@@ -20,7 +20,7 @@ class LoginPage extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.all(28),
               decoration: BoxDecoration(
-                color: Theme.of(context).cardColor,
+                color: Color.fromRGBO(243, 243, 250, 1),
                 borderRadius: BorderRadius.circular(18),
                 boxShadow: [
                   BoxShadow(
@@ -86,7 +86,7 @@ class LoginPage extends StatelessWidget {
                                 width: 22,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 5,
-                                  color: Colors.pinkAccent,
+                                  color: Color.fromRGBO(68, 94, 145, 1),
                                 ),
                               ),
                             )

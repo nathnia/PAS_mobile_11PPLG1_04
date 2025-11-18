@@ -9,6 +9,5 @@ class MainmenuBinding extends Bindings {
     Get.lazyPut<MainmenuController>(() => MainmenuController());
     Get.lazyPut<AuthController>(() => AuthController());
     Get.lazyPut<StoreController>(() => StoreController());
-    // Get.lazyPut<AuthorsController>(() => AuthorsController());
   }
 }
